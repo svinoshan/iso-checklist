@@ -61,8 +61,8 @@ export function DraftsModal({
               Saved Drafts &amp; File Backup
             </h2>
             <p className="text-xs text-slate-500">
-              Drafts auto-save locally in your browser. Export as JSON to transfer
-              or archive drafts.
+              Drafts auto-save locally in your browser. Save a draft file to your
+              computer to back up or transfer drafts.
             </p>
           </div>
           <button
