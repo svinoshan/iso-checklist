@@ -1,6 +1,7 @@
-import { type ChangeEvent, useRef, useState } from 'react';
+import { type ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Download, Trash2, Upload, X } from 'lucide-react';
 import type { AuditDraftSummary } from '../types/audit';
+import { SearchInput } from './SearchInput';
 
 interface DraftsModalProps {
   isOpen: boolean;
@@ -25,6 +26,32 @@ export function DraftsModal({
 }: DraftsModalProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [importError, setImportError] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    if (!isOpen) {
+      setSearchQuery('');
+      setImportError(null);
+    }
+  }, [isOpen]);
+
+  const filteredDrafts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) {
+      return drafts;
+    }
+    return drafts.filter((draft) => {
+      const haystack = [
+        draft.companyName,
+        draft.cuProjectNumber,
+        draft.auditType,
+        ...draft.schemes.map((s) => `ISO ${s}`),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(query);
+    });
+  }, [drafts, searchQuery]);
 
   if (!isOpen) {
     return null;
@@ -109,13 +136,26 @@ export function DraftsModal({
             </div>
           )}
 
+          {drafts.length > 1 && (
+            <SearchInput
+              value={searchQuery}
+              onChange={setSearchQuery}
+              placeholder="Search by company, project number, audit type, or scheme..."
+              ariaLabel="Search saved drafts"
+            />
+          )}
+
           <div className="max-h-72 space-y-2 overflow-y-auto">
             {drafts.length === 0 ? (
               <p className="rounded-xl border border-dashed border-slate-200 p-4 text-center text-sm text-slate-500">
                 No locally saved drafts yet.
               </p>
+            ) : filteredDrafts.length === 0 ? (
+              <p className="rounded-xl border border-dashed border-slate-200 p-4 text-center text-sm text-slate-500">
+                No drafts matching &ldquo;{searchQuery.trim()}&rdquo;.
+              </p>
             ) : (
-              drafts.map((draft) => {
+              filteredDrafts.map((draft) => {
                 const isCurrent = draft.id === activeDraftId;
                 return (
                   <div
