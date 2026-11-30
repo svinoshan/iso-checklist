@@ -7,6 +7,7 @@ import { ClauseChecklistStep } from './components/ClauseChecklistStep';
 import { DraftsModal } from './components/DraftsModal';
 import { FindingsConclusionStep } from './components/FindingsConclusionStep';
 import { HeaderBar } from './components/HeaderBar';
+import { NewAuditModal } from './components/NewAuditModal';
 import { StepNavigation } from './components/StepNavigation';
 import { AUDIT_CONFIG, CLAUSE_SHEETS } from './data/clauses';
 import { useFontScale } from './hooks/useFontScale';
@@ -46,6 +47,7 @@ export default function App() {
   const [activeStep, setActiveStep] = useState<WizardStepId>('audit-details');
   const [drafts, setDrafts] = useState<AuditDraftSummary[]>([]);
   const [isDraftsOpen, setIsDraftsOpen] = useState(false);
+  const [isNewAuditModalOpen, setIsNewAuditModalOpen] = useState(false);
   const [exportingFormat, setExportingFormat] = useState<ExportFormat | null>(
     null,
   );
@@ -145,16 +147,20 @@ export default function App() {
     }));
   };
 
-  const handleNewAudit = () => {
-    const confirmed = window.confirm(
-      'Start a new blank audit report? Your current report remains saved in Drafts.',
-    );
-    if (!confirmed) {
-      return;
-    }
+  const startBlankAudit = () => {
     setReport(createEmptyAuditReport());
     setActiveStep('audit-details');
     setExportError(null);
+    setIsNewAuditModalOpen(false);
+  };
+
+  const handleBackupAndStartNew = () => {
+    downloadDraftJsonFile(report);
+    startBlankAudit();
+  };
+
+  const handleNewAudit = () => {
+    setIsNewAuditModalOpen(true);
   };
 
   const handleSelectDraft = async (id: string) => {
@@ -349,6 +355,14 @@ export default function App() {
         onDeleteDraft={(id) => void handleDeleteDraft(id)}
         onExportJson={() => downloadDraftJsonFile(report)}
         onImportJson={handleImportDraftJson}
+      />
+
+      <NewAuditModal
+        isOpen={isNewAuditModalOpen}
+        currentCompanyName={report.details.companyName}
+        onClose={() => setIsNewAuditModalOpen(false)}
+        onStartNew={startBlankAudit}
+        onBackupAndStartNew={handleBackupAndStartNew}
       />
 
       <AccessibilityWidget fontScaleControls={fontScaleControls} />
