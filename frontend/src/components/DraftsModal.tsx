@@ -1,5 +1,5 @@
 import { type ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { Download, Trash2, Upload, X } from 'lucide-react';
+import { Download, GitMerge, Trash2, Upload, X } from 'lucide-react';
 import type { AuditDraftSummary } from '../types/audit';
 import { SearchInput } from './SearchInput';
 
@@ -12,6 +12,7 @@ interface DraftsModalProps {
   onDeleteDraft: (id: string) => void;
   onExportJson: () => void;
   onImportJson: (file: File) => Promise<void>;
+  onPrepareMerge: (file: File) => Promise<void>;
 }
 
 export function DraftsModal({
@@ -23,8 +24,10 @@ export function DraftsModal({
   onDeleteDraft,
   onExportJson,
   onImportJson,
+  onPrepareMerge,
 }: DraftsModalProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const mergeFileInputRef = useRef<HTMLInputElement | null>(null);
   const [importError, setImportError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -74,6 +77,23 @@ export function DraftsModal({
     }
   };
 
+  const handleMergeFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) {
+      return;
+    }
+    setImportError(null);
+    try {
+      await onPrepareMerge(file);
+      onClose();
+    } catch (err) {
+      setImportError(
+        err instanceof Error ? err.message : 'Unable to read draft file for merge.',
+      );
+    }
+  };
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
@@ -103,29 +123,46 @@ export function DraftsModal({
         </div>
 
         <div className="space-y-4 p-5">
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={onExportJson}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
             >
-              <Download className="h-4 w-4 text-slate-500" />
-              <span>Save Current Draft (.json)</span>
+              <Download className="h-3.5 w-3.5 text-slate-500" />
+              <span>Save Current Draft File</span>
             </button>
 
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
             >
-              <Upload className="h-4 w-4 text-slate-500" />
-              <span>Load Draft from File (.json)</span>
+              <Upload className="h-3.5 w-3.5 text-slate-500" />
+              <span>Load Draft File</span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => mergeFileInputRef.current?.click()}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E3A5F]/30 bg-[#1E3A5F]/5 px-3 py-2 text-xs font-semibold text-[#1E3A5F] transition hover:bg-[#1E3A5F]/10"
+            >
+              <GitMerge className="h-3.5 w-3.5" />
+              <span>Merge Draft File</span>
+            </button>
+
             <input
               ref={fileInputRef}
               type="file"
               accept=".json,application/json"
               onChange={handleFileChange}
+              className="hidden"
+            />
+            <input
+              ref={mergeFileInputRef}
+              type="file"
+              accept=".json,application/json"
+              onChange={handleMergeFileChange}
               className="hidden"
             />
           </div>
