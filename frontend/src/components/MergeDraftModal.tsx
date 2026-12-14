@@ -49,6 +49,8 @@ export function MergeDraftModal({
   );
   const [fillBlankDetailsAndIntro, setFillBlankDetailsAndIntro] =
     useState<boolean>(false);
+  const [fillBlankConclusion, setFillBlankConclusion] =
+    useState<boolean>(false);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -76,7 +78,8 @@ export function MergeDraftModal({
     preview.additions.length > 0 ||
     incomingConflictOverrides > 0 ||
     (includeMissingSchemes && preview.missingSchemesInCurrent.length > 0) ||
-    (fillBlankDetailsAndIntro && preview.fillableDetailFieldsCount > 0);
+    (fillBlankDetailsAndIntro && preview.fillableDetailFieldsCount > 0) ||
+    (fillBlankConclusion && preview.fillableConclusionFieldsCount > 0);
 
   return (
     <div
@@ -240,11 +243,36 @@ export function MergeDraftModal({
             </label>
           )}
 
+          {/* Optional Blank Conclusion Fill */}
+          {preview.fillableConclusionFieldsCount > 0 && (
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-800">
+              <input
+                type="checkbox"
+                checked={fillBlankConclusion}
+                onChange={(e) => setFillBlankConclusion(e.target.checked)}
+                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#1E3A5F]"
+              />
+              <div>
+                <span className="font-semibold">
+                  Also fill {preview.fillableConclusionFieldsCount} blank field
+                  {preview.fillableConclusionFieldsCount === 1 ? '' : 's'} in
+                  Findings &amp; Conclusion
+                </span>
+                <p className="mt-0.5 text-slate-600">
+                  Only empty Audit Conclusion, Certification Recommendation,
+                  Auditor Declaration, and Follow-up fields will be filled;
+                  your existing selections will not be overwritten.
+                </p>
+              </div>
+            </label>
+          )}
+
           {/* Empty State if Nothing New */}
           {preview.additions.length === 0 &&
             preview.conflicts.length === 0 &&
             preview.missingSchemesInCurrent.length === 0 &&
-            preview.fillableDetailFieldsCount === 0 && (
+            preview.fillableDetailFieldsCount === 0 &&
+            preview.fillableConclusionFieldsCount === 0 && (
               <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700">
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
                 <span>
@@ -378,6 +406,7 @@ export function MergeDraftModal({
                 conflictResolutions,
                 includeMissingSchemes,
                 fillBlankDetailsAndIntro,
+                fillBlankConclusion,
               })
             }
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-4 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#162d4a] disabled:opacity-50"

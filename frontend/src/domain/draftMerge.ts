@@ -1,5 +1,6 @@
 import { getEffectiveOutcomeText } from './auditRules';
 import type {
+  AuditConclusionState,
   AuditReport,
   ClauseDefinition,
   ClauseEvaluation,
@@ -41,12 +42,14 @@ export interface DraftMergePreview {
   conflicts: ClauseMergeConflict[];
   identicalCount: number;
   fillableDetailFieldsCount: number;
+  fillableConclusionFieldsCount: number;
 }
 
 export interface MergeOptions {
   conflictResolutions: Readonly<Record<string, MergeConflictResolution>>;
   includeMissingSchemes: boolean;
   fillBlankDetailsAndIntro: boolean;
+  fillBlankConclusion: boolean;
 }
 
 export function isEvaluationFilled(
@@ -133,6 +136,107 @@ function countFillableDetailFields(
   return count;
 }
 
+function countFillableConclusionFields(
+  current: AuditConclusionState,
+  incoming: AuditConclusionState,
+): number {
+  let count = 0;
+
+  const willFillConclusions =
+    current.selectedConclusions.length === 0 &&
+    incoming.selectedConclusions.length > 0;
+  if (willFillConclusions) {
+    count += 1;
+  }
+
+  const effectiveConclusions = willFillConclusions
+    ? incoming.selectedConclusions
+    : current.selectedConclusions;
+  if (
+    effectiveConclusions.includes('corrective_actions_due') &&
+    !current.correctiveActionDueDate &&
+    incoming.correctiveActionDueDate
+  ) {
+    count += 1;
+  }
+
+  if (
+    !current.certificationRecommendation &&
+    incoming.certificationRecommendation
+  ) {
+    count += 1;
+  }
+
+  if (
+    !current.auditorDeclarationAccepted &&
+    incoming.auditorDeclarationAccepted
+  ) {
+    count += 1;
+  }
+
+  const willFillFollowUp =
+    !current.followUpRequired && Boolean(incoming.followUpRequired);
+  if (willFillFollowUp) {
+    count += 1;
+  }
+
+  const effectiveFollowUp =
+    current.followUpRequired || incoming.followUpRequired;
+  if (
+    effectiveFollowUp === 'Yes' &&
+    !current.followUpComment.trim() &&
+    incoming.followUpComment.trim()
+  ) {
+    count += 1;
+  }
+
+  if (!current.nextAuditDate && incoming.nextAuditDate) {
+    count += 1;
+  }
+
+  return count;
+}
+
+function mergeBlankConclusionFields(
+  current: AuditConclusionState,
+  incoming: AuditConclusionState,
+): AuditConclusionState {
+  const selectedConclusions =
+    current.selectedConclusions.length > 0
+      ? [...current.selectedConclusions]
+      : [...incoming.selectedConclusions];
+
+  const correctiveActionDueDate = selectedConclusions.includes(
+    'corrective_actions_due',
+  )
+    ? current.correctiveActionDueDate || incoming.correctiveActionDueDate
+    : current.correctiveActionDueDate;
+
+  const followUpRequired =
+    current.followUpRequired || incoming.followUpRequired;
+
+  const followUpComment =
+    followUpRequired === 'Yes'
+      ? current.followUpComment.trim()
+        ? current.followUpComment
+        : incoming.followUpComment
+      : current.followUpComment;
+
+  return {
+    selectedConclusions,
+    correctiveActionDueDate,
+    certificationRecommendation:
+      current.certificationRecommendation ||
+      incoming.certificationRecommendation,
+    auditorDeclarationAccepted:
+      current.auditorDeclarationAccepted ||
+      incoming.auditorDeclarationAccepted,
+    followUpRequired,
+    followUpComment,
+    nextAuditDate: current.nextAuditDate || incoming.nextAuditDate,
+  };
+}
+
 export function analyzeDraftMerge(
   current: AuditReport,
   incoming: AuditReport,
@@ -204,6 +308,10 @@ export function analyzeDraftMerge(
     conflicts,
     identicalCount,
     fillableDetailFieldsCount: countFillableDetailFields(current, incoming),
+    fillableConclusionFieldsCount: countFillableConclusionFields(
+      current.conclusion,
+      incoming.conclusion,
+    ),
   };
 }
 
@@ -278,10 +386,18 @@ export function applyDraftMerge(
       }
     : { ...current.introduction };
 
+  const nextConclusion: AuditConclusionState = options.fillBlankConclusion
+    ? mergeBlankConclusionFields(current.conclusion, incoming.conclusion)
+    : {
+        ...current.conclusion,
+        selectedConclusions: [...current.conclusion.selectedConclusions],
+      };
+
   return {
     ...current,
     details: nextDetails,
     introduction: nextIntroduction,
     evaluations: nextEvaluations,
+    conclusion: nextConclusion,
   };
 }

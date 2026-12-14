@@ -110,6 +110,16 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [report, isLoaded]);
 
+  useEffect(() => {
+    if (!mergeNotice) {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setMergeNotice(null);
+    }, 7000);
+    return () => window.clearTimeout(timer);
+  }, [mergeNotice]);
+
   const summary = useMemo(
     () =>
       calculateFindingsSummary(
@@ -164,6 +174,7 @@ export default function App() {
     setReport(createEmptyAuditReport());
     setActiveStep('audit-details');
     setExportError(null);
+    setMergeNotice(null);
     setIsNewAuditModalOpen(false);
   };
 
@@ -182,6 +193,7 @@ export default function App() {
       setReport(loaded);
       setActiveStep('audit-details');
       setExportError(null);
+      setMergeNotice(null);
     }
   };
 
@@ -192,6 +204,7 @@ export default function App() {
     if (id === report.id) {
       const nextDraft = await auditRepository.getActiveDraft();
       setReport(nextDraft ?? createEmptyAuditReport());
+      setMergeNotice(null);
     }
   };
 
@@ -227,13 +240,36 @@ export default function App() {
     ).length;
     const mergedClauseCount = pendingMerge.preview.additions.length + overrides;
 
+    const mergedParts: string[] = [];
+    if (mergedClauseCount > 0) {
+      mergedParts.push(
+        `${mergedClauseCount} clause evaluation${mergedClauseCount === 1 ? '' : 's'}`,
+      );
+    }
+    if (
+      options.fillBlankDetailsAndIntro &&
+      pendingMerge.preview.fillableDetailFieldsCount > 0
+    ) {
+      mergedParts.push('Audit Details & Introduction');
+    }
+    if (
+      options.fillBlankConclusion &&
+      pendingMerge.preview.fillableConclusionFieldsCount > 0
+    ) {
+      mergedParts.push('Findings & Conclusion');
+    }
+    if (
+      options.includeMissingSchemes &&
+      pendingMerge.preview.missingSchemesInCurrent.length > 0
+    ) {
+      mergedParts.push('ISO scheme settings');
+    }
+
     setReport(merged);
     setPendingMerge(null);
     setExportError(null);
     setMergeNotice(
-      mergedClauseCount > 0
-        ? `Merged ${mergedClauseCount} clause evaluation${mergedClauseCount === 1 ? '' : 's'} from ${pendingMerge.fileName} into the current audit.`
-        : `Merged draft settings from ${pendingMerge.fileName} into the current audit.`,
+      `Merged ${mergedParts.length > 0 ? mergedParts.join(', ') : 'draft settings'} from ${pendingMerge.fileName} into the current audit.`,
     );
   };
 
@@ -355,6 +391,7 @@ export default function App() {
 
           {activeClauseSheet && (
             <ClauseChecklistStep
+              key={activeClauseSheet.id}
               sheet={activeClauseSheet}
               selectedSchemes={report.details.schemes}
               evaluations={report.evaluations}
