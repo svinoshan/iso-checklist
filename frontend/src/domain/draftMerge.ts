@@ -1,5 +1,7 @@
+import { getEffectiveOutcomeText } from './auditRules';
 import type {
   AuditReport,
+  ClauseDefinition,
   ClauseEvaluation,
   ClauseSheetDefinition,
   IsoScheme,
@@ -20,6 +22,8 @@ export interface ClauseMergeConflict {
   sheetName: string;
   current: ClauseEvaluation;
   incoming: ClauseEvaluation;
+  currentOutcome: string;
+  incomingOutcome: string;
 }
 
 export interface SheetAdditionBreakdown {
@@ -51,17 +55,25 @@ export function isEvaluationFilled(
   if (!evaluation) {
     return false;
   }
-  return evaluation.status !== null || evaluation.remarks.trim().length > 0;
+  return (
+    evaluation.status !== null ||
+    (evaluation.customOutcome !== null &&
+      evaluation.customOutcome.trim().length > 0)
+  );
 }
 
 function areEvaluationsEqual(
+  clause: ClauseDefinition,
   a: ClauseEvaluation,
   b: ClauseEvaluation,
 ): boolean {
   if (a.status !== b.status) {
     return false;
   }
-  if (a.remarks.trim() !== b.remarks.trim()) {
+  if (
+    getEffectiveOutcomeText(clause, a).trim() !==
+    getEffectiveOutcomeText(clause, b).trim()
+  ) {
     return false;
   }
   const isNc = a.status === 'Minor NC' || a.status === 'Major NC';
@@ -154,7 +166,7 @@ export function analyzeDraftMerge(
           sheet.sheetName,
           (sheetCounts.get(sheet.sheetName) ?? 0) + 1,
         );
-      } else if (areEvaluationsEqual(currentEval, incomingEval)) {
+      } else if (areEvaluationsEqual(clause, currentEval, incomingEval)) {
         identicalCount += 1;
       } else {
         conflicts.push({
@@ -163,6 +175,8 @@ export function analyzeDraftMerge(
           sheetName: sheet.sheetName,
           current: currentEval,
           incoming: incomingEval,
+          currentOutcome: getEffectiveOutcomeText(clause, currentEval).trim(),
+          incomingOutcome: getEffectiveOutcomeText(clause, incomingEval).trim(),
         });
       }
     }

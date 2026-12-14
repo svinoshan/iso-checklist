@@ -4,8 +4,8 @@ import {
   extractFindingsList,
   formatDisplayDate,
   getClauseEvaluation,
+  getEffectiveOutcomeText,
   getVisibleClausesForSheet,
-  resolveOutcomeText,
 } from '../domain/auditRules';
 import type {
   AuditConfig,
@@ -469,10 +469,9 @@ function buildClauseSheet(
 
   ws.columns = [
     { key: 'clause', width: 30 },
-    { key: 'description', width: 42 },
+    { key: 'description', width: 44 },
     { key: 'status', width: 15 },
-    { key: 'outcome', width: 58 },
-    { key: 'remarks', width: 34 },
+    { key: 'outcome', width: 78 },
   ];
 
   const headerRow = ws.getRow(1);
@@ -481,7 +480,6 @@ function buildClauseSheet(
     'Clause Description',
     'Audit Status',
     'Audit Outcome',
-    'Auditor Remarks',
   ];
   headers.forEach((title, idx) => {
     const cell = headerRow.getCell(idx + 1);
@@ -497,7 +495,7 @@ function buildClauseSheet(
   });
   headerRow.height = 26;
   ws.views = [{ state: 'frozen', ySplit: 1 }];
-  ws.autoFilter = 'A1:E1';
+  ws.autoFilter = 'A1:D1';
 
   const visibleClauses = getVisibleClausesForSheet(
     sheet,
@@ -508,8 +506,7 @@ function buildClauseSheet(
   visibleClauses.forEach((clause, index) => {
     const evaluation = getClauseEvaluation(report.evaluations, clause.id);
     const statusText = evaluation.status ?? '';
-    const outcomeText = resolveOutcomeText(clause, evaluation.status);
-    const remarksText = evaluation.remarks.trim();
+    const outcomeText = getEffectiveOutcomeText(clause, evaluation).trim();
     const rowNumber = index + 2;
 
     clauseLocations.set(clause.id, {
@@ -523,7 +520,6 @@ function buildClauseSheet(
       clause.description,
       statusText,
       outcomeText,
-      remarksText,
     ];
     const isAlt = index % 2 === 1;
 
@@ -555,10 +551,9 @@ function buildClauseSheet(
     row.height = estimateRowHeight(
       [
         { text: clause.title, widthChars: 30 },
-        { text: clause.description, widthChars: 42 },
+        { text: clause.description, widthChars: 44 },
         { text: statusText, widthChars: 15 },
-        { text: outcomeText, widthChars: 58 },
-        { text: remarksText, widthChars: 34 },
+        { text: outcomeText, widthChars: 78 },
       ],
       15,
       30,
@@ -576,9 +571,9 @@ function buildListOfFindingsSheet(
 
   ws.columns = [
     { key: 'num', width: 12 },
-    { key: 'clause', width: 40 },
+    { key: 'clause', width: 38 },
     { key: 'type', width: 16 },
-    { key: 'remarks', width: 68 },
+    { key: 'outcome', width: 78 },
   ];
 
   const headerRow = ws.getRow(1);
@@ -586,7 +581,7 @@ function buildListOfFindingsSheet(
     'Finding #',
     'Clause',
     'Finding Type',
-    'Auditor Remarks',
+    'Audit Outcome',
   ];
   headers.forEach((title, idx) => {
     const cell = headerRow.getCell(idx + 1);
@@ -641,16 +636,16 @@ function buildListOfFindingsSheet(
         ? { formula: `${sheetRef}!C${refRow}`, result: finding.findingType }
         : finding.findingType;
 
-    const remarksCell = row.getCell(4);
-    remarksCell.value =
+    const outcomeCell = row.getCell(4);
+    outcomeCell.value =
       sheetRef && refRow
         ? {
-            formula: `IF(${sheetRef}!E${refRow}="","",${sheetRef}!E${refRow})`,
-            result: finding.remarks,
+            formula: `IF(${sheetRef}!D${refRow}="","",${sheetRef}!D${refRow})`,
+            result: finding.auditOutcome,
           }
-        : finding.remarks;
+        : finding.auditOutcome;
 
-    [numCell, clauseCell, typeCell, remarksCell].forEach((cell, colIdx) => {
+    [numCell, clauseCell, typeCell, outcomeCell].forEach((cell, colIdx) => {
       cell.font =
         colIdx === 2
           ? {
@@ -672,8 +667,8 @@ function buildListOfFindingsSheet(
 
     row.height = estimateRowHeight(
       [
-        { text: finding.clauseTitle, widthChars: 40 },
-        { text: finding.remarks, widthChars: 68 },
+        { text: finding.clauseTitle, widthChars: 38 },
+        { text: finding.auditOutcome, widthChars: 78 },
       ],
       15,
       26,

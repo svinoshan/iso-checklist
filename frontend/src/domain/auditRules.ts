@@ -15,7 +15,7 @@ export const CURRENT_SCHEMA_VERSION = 1;
 export const DEFAULT_EVALUATION: ClauseEvaluation = {
   status: null,
   ncStatus: 'Open',
-  remarks: '',
+  customOutcome: null,
 };
 
 export function createAuditId(): string {
@@ -120,13 +120,39 @@ export function resolveOutcomeText(
   if (status === 'Comply' || status === 'Observation') {
     return clause.outcomeA;
   }
-  if (status === 'Minor NC' || status === 'Major NC') {
+  if (status === 'Minor NC') {
     return clause.outcomeB;
+  }
+  if (status === 'Major NC') {
+    return clause.outcomeMajor;
   }
   if (status === 'N/A' && clause.outcomeC) {
     return clause.outcomeC;
   }
   return '';
+}
+
+export function getEffectiveOutcomeText(
+  clause: ClauseDefinition,
+  evaluation: ClauseEvaluation,
+): string {
+  if (evaluation.customOutcome !== null) {
+    return evaluation.customOutcome;
+  }
+  return resolveOutcomeText(clause, evaluation.status);
+}
+
+export function hasCustomOutcome(
+  clause: ClauseDefinition,
+  evaluation: ClauseEvaluation,
+): boolean {
+  if (evaluation.customOutcome === null) {
+    return false;
+  }
+  return (
+    evaluation.customOutcome.trim() !==
+    resolveOutcomeText(clause, evaluation.status).trim()
+  );
 }
 
 export function calculateFindingsSummary(
@@ -210,7 +236,7 @@ export function extractFindingsList(
         clauseTitle: clause.title,
         findingType: evaluation.status,
         ncStatus: isNcStatus(evaluation.status) ? evaluation.ncStatus : '—',
-        remarks: evaluation.remarks.trim(),
+        auditOutcome: getEffectiveOutcomeText(clause, evaluation).trim(),
       });
       findingNumber += 1;
     }

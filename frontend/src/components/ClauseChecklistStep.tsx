@@ -1,8 +1,18 @@
-import { useState } from 'react';
-import { AlertCircle, ChevronDown, ChevronUp, Info } from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+  AlertCircle,
+  AlertTriangle,
+  ChevronDown,
+  ChevronUp,
+  Info,
+  RotateCcw,
+  X,
+} from 'lucide-react';
 import {
   getClauseEvaluation,
+  getEffectiveOutcomeText,
   getVisibleClausesForSheet,
+  hasCustomOutcome,
   isNcStatus,
   resolveOutcomeText,
 } from '../domain/auditRules';
@@ -21,6 +31,122 @@ interface ClauseChecklistStepProps {
   evaluations: Readonly<Record<string, ClauseEvaluation>>;
   onUpdateEvaluation: (clauseId: string, updated: ClauseEvaluation) => void;
   onGoToDetails: () => void;
+}
+
+interface PendingStatusChange {
+  clause: ClauseDefinition;
+  nextStatus: ClauseStatus;
+}
+
+interface AutoResizeTextareaProps {
+  id: string;
+  ariaLabel: string;
+  value: string;
+  layoutTick: number;
+  onChange: (value: string) => void;
+  placeholder: string;
+  className: string;
+}
+
+function AutoResizeTextarea({
+  id,
+  ariaLabel,
+  value,
+  layoutTick,
+  onChange,
+  placeholder,
+  className,
+}: AutoResizeTextareaProps) {
+  const ref = useRef<HTMLTextAreaElement | null>(null);
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || el.offsetParent === null) {
+      return;
+    }
+    const scrollContainer = el.closest('.overflow-y-auto');
+    const savedScrollTop = scrollContainer?.scrollTop ?? null;
+
+    el.style.height = 'auto';
+    el.style.height = `${Math.max(el.scrollHeight, 56)}px`;
+
+    if (scrollContainer && savedScrollTop !== null) {
+      scrollContainer.scrollTop = savedScrollTop;
+    }
+  }, [value, layoutTick]);
+
+  return (
+    <textarea
+      ref={ref}
+      id={id}
+      aria-label={ariaLabel}
+      rows={2}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder={placeholder}
+      className={className}
+    />
+  );
+}
+
+interface ExpandableDescriptionProps {
+  text: string;
+  expanded: boolean;
+  layoutTick: number;
+  onToggle: () => void;
+}
+
+function ExpandableDescription({
+  text,
+  expanded,
+  layoutTick,
+  onToggle,
+}: ExpandableDescriptionProps) {
+  const ref = useRef<HTMLParagraphElement | null>(null);
+  const [isTruncated, setIsTruncated] = useState(false);
+
+  useLayoutEffect(() => {
+    if (expanded) {
+      return;
+    }
+    const el = ref.current;
+    if (!el || el.offsetParent === null) {
+      return;
+    }
+    setIsTruncated(el.scrollHeight > el.clientHeight + 2);
+  }, [text, expanded, layoutTick]);
+
+  return (
+    <>
+      <p
+        ref={ref}
+        className={`mt-1 leading-snug text-slate-600 ${
+          expanded ? '' : 'line-clamp-3'
+        }`}
+      >
+        {text}
+      </p>
+      {(expanded || isTruncated) && (
+        <button
+          type="button"
+          onClick={onToggle}
+          className="mt-1 inline-flex items-center gap-0.5 text-[0.6875rem] font-medium text-[#1E3A5F] hover:underline"
+        >
+          {expanded ? (
+            <>
+              <span>Less</span>
+              <ChevronUp className="h-3 w-3" />
+            </>
+          ) : (
+            <>
+              <span>Full description</span>
+              <ChevronDown className="h-3 w-3" />
+            </>
+          )}
+        </button>
+      )}
+    </>
+  );
 }
 
 const STANDARD_STATUSES: readonly ClauseStatus[] = [
@@ -65,13 +191,13 @@ function getStatusButtonClass(status: ClauseStatus, active: boolean): string {
 function getOutcomeAccentClass(status: ClauseStatus | null): string {
   switch (status) {
     case 'Comply':
-      return 'border-l-emerald-500 bg-emerald-50/30';
+      return 'border-l-emerald-500 bg-emerald-50/25';
     case 'Observation':
-      return 'border-l-blue-500 bg-blue-50/30';
+      return 'border-l-blue-500 bg-blue-50/25';
     case 'Minor NC':
-      return 'border-l-amber-500 bg-amber-50/40';
+      return 'border-l-amber-500 bg-amber-50/35';
     case 'Major NC':
-      return 'border-l-red-500 bg-red-50/40';
+      return 'border-l-red-500 bg-red-50/35';
     case 'N/A':
       return 'border-l-slate-400 bg-slate-50';
     default:
@@ -86,7 +212,39 @@ export function ClauseChecklistStep({
   onUpdateEvaluation,
   onGoToDetails,
 }: ClauseChecklistStepProps) {
-  const [expandedRows, setExpandedRows] = useState<Record<string, boolean>>({});
+  const [expandedDescriptions, setExpandedDescriptions] = useState<
+    Record<string, boolean>
+  >({});
+  const [pendingStatusChange, setPendingStatusChange] =
+    useState<PendingStatusChange | null>(null);
+  const [layoutTick, setLayoutTick] = useState(0);
+
+  useEffect(() => {
+    const bumpLayout = () => setLayoutTick((tick) => tick + 1);
+    window.addEventListener('resize', bumpLayout);
+    const observer = new MutationObserver(bumpLayout);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['style'],
+    });
+    return () => {
+      window.removeEventListener('resize', bumpLayout);
+      observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!pendingStatusChange) {
+      return;
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setPendingStatusChange(null);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [pendingStatusChange]);
 
   const visibleClauses = getVisibleClausesForSheet(
     sheet,
@@ -100,20 +258,50 @@ export function ClauseChecklistStep({
 
   const hiddenCount = sheet.clauses.length - visibleClauses.length;
 
-  const toggleRowExpand = (clauseId: string) => {
-    setExpandedRows((prev) => ({ ...prev, [clauseId]: !prev[clauseId] }));
+  const toggleDescriptionExpand = (clauseId: string) => {
+    setExpandedDescriptions((prev) => ({
+      ...prev,
+      [clauseId]: !prev[clauseId],
+    }));
   };
 
-  const handleStatusChange = (clause: ClauseDefinition, status: ClauseStatus) => {
+  const applyStatusUpdate = (
+    clause: ClauseDefinition,
+    nextStatus: ClauseStatus,
+    keepCustomText: boolean,
+  ) => {
     const current = getClauseEvaluation(evaluations, clause.id);
-    const nextNcStatus: NcResolutionStatus = isNcStatus(status)
+    const nextNcStatus: NcResolutionStatus = isNcStatus(nextStatus)
       ? current.ncStatus
       : 'Open';
     onUpdateEvaluation(clause.id, {
-      ...current,
-      status,
+      status: nextStatus,
       ncStatus: nextNcStatus,
+      customOutcome: keepCustomText ? current.customOutcome : null,
     });
+  };
+
+  const handleStatusClick = (
+    clause: ClauseDefinition,
+    nextStatus: ClauseStatus,
+  ) => {
+    const current = getClauseEvaluation(evaluations, clause.id);
+    if (current.status === nextStatus) {
+      return;
+    }
+
+    const currentTemplate = resolveOutcomeText(clause, current.status);
+    const nextTemplate = resolveOutcomeText(clause, nextStatus);
+    const edited = hasCustomOutcome(clause, current);
+
+    // If customized and switching to a status with a different standard outcome template, ask first
+    if (edited && currentTemplate !== nextTemplate) {
+      setPendingStatusChange({ clause, nextStatus });
+      return;
+    }
+
+    // If Comply <-> Observation (same template), preserve custom edits seamlessly
+    applyStatusUpdate(clause, nextStatus, edited);
   };
 
   const handleNcStatusChange = (
@@ -124,9 +312,21 @@ export function ClauseChecklistStep({
     onUpdateEvaluation(clauseId, { ...current, ncStatus });
   };
 
-  const handleRemarksChange = (clauseId: string, remarks: string) => {
+  const handleOutcomeChange = (clause: ClauseDefinition, nextText: string) => {
+    const current = getClauseEvaluation(evaluations, clause.id);
+    const defaultText = resolveOutcomeText(clause, current.status);
+    onUpdateEvaluation(clause.id, {
+      ...current,
+      customOutcome: nextText === defaultText ? null : nextText,
+    });
+  };
+
+  const handleResetOutcome = (clauseId: string) => {
     const current = getClauseEvaluation(evaluations, clauseId);
-    onUpdateEvaluation(clauseId, { ...current, remarks });
+    onUpdateEvaluation(clauseId, {
+      ...current,
+      customOutcome: null,
+    });
   };
 
   if (selectedSchemes.length === 0) {
@@ -139,8 +339,8 @@ export function ClauseChecklistStep({
               No ISO Scheme Selected
             </h2>
             <p className="mt-1 text-xs text-amber-800">
-              Select one or more schemes (ISO 9001, ISO 14001, ISO 45001) in Audit
-              Details to load the applicable clauses for {sheet.sheetName}.
+              Select one or more schemes (ISO 9001, ISO 14001, ISO 45001) in
+              Audit Details to load the applicable clauses for {sheet.sheetName}.
             </p>
             <button
               type="button"
@@ -178,27 +378,30 @@ export function ClauseChecklistStep({
         </div>
       </div>
 
-      {/* Desktop Workbook Grid (Excel-style Frozen Header + Compact Rows) */}
+      {/* Desktop Workbook Grid (3 Spacious Columns: Clause | Status | Editable Audit Outcome) */}
       <div className="hidden max-h-[calc(100vh-205px)] overflow-y-auto lg:block">
         <table className="w-full table-fixed border-collapse text-left">
           <thead className="sticky top-0 z-10 bg-[#1E3A5F] text-xs font-semibold text-white shadow-xs">
             <tr className="divide-x divide-white/15">
-              <th className="w-[26%] px-3 py-2">Clause &amp; Description</th>
+              <th className="w-[30%] px-3 py-2">Clause &amp; Description</th>
               <th className="w-[18%] px-3 py-2">Status</th>
-              <th className="w-[32%] px-3 py-2">Audit Outcome (Auto)</th>
-              <th className="w-[24%] px-3 py-2">Auditor Remarks</th>
+              <th className="w-[52%] px-3 py-2">
+                Audit Outcome (Auto-filled · Editable)
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200 text-xs">
             {visibleClauses.map((clause, index) => {
               const evaluation = getClauseEvaluation(evaluations, clause.id);
-              const outcomeText = resolveOutcomeText(clause, evaluation.status);
-              const statuses: readonly ClauseStatus[] = clause.supportsNotApplicable
-                ? [...STANDARD_STATUSES, 'N/A']
-                : STANDARD_STATUSES;
+              const outcomeText = getEffectiveOutcomeText(clause, evaluation);
+              const isCustomized = hasCustomOutcome(clause, evaluation);
+              const statuses: readonly ClauseStatus[] =
+                clause.supportsNotApplicable
+                  ? [...STANDARD_STATUSES, 'N/A']
+                  : STANDARD_STATUSES;
               const isSchemeSpecific = clause.applicableSchemes.length < 3;
               const showNcToggle = isNcStatus(evaluation.status);
-              const isExpanded = Boolean(expandedRows[clause.id]);
+              const isDescExpanded = Boolean(expandedDescriptions[clause.id]);
 
               return (
                 <tr
@@ -226,30 +429,12 @@ export function ClauseChecklistStep({
                         </div>
                       )}
                     </div>
-                    <p
-                      className={`mt-1 leading-snug text-slate-600 ${
-                        isExpanded ? '' : 'line-clamp-2'
-                      }`}
-                    >
-                      {clause.description}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => toggleRowExpand(clause.id)}
-                      className="mt-1 inline-flex items-center gap-0.5 text-[0.6875rem] font-medium text-[#1E3A5F] hover:underline"
-                    >
-                      {isExpanded ? (
-                        <>
-                          <span>Less</span>
-                          <ChevronUp className="h-3 w-3" />
-                        </>
-                      ) : (
-                        <>
-                          <span>Details</span>
-                          <ChevronDown className="h-3 w-3" />
-                        </>
-                      )}
-                    </button>
+                    <ExpandableDescription
+                      text={clause.description}
+                      expanded={isDescExpanded}
+                      layoutTick={layoutTick}
+                      onToggle={() => toggleDescriptionExpand(clause.id)}
+                    />
                   </td>
 
                   {/* Column 2: Compact Status Controls + Conditional NC Open/Closed */}
@@ -260,7 +445,7 @@ export function ClauseChecklistStep({
                           key={status}
                           type="button"
                           title={status}
-                          onClick={() => handleStatusChange(clause, status)}
+                          onClick={() => handleStatusClick(clause, status)}
                           className={`rounded border px-2 py-1 text-[0.6875rem] font-semibold transition ${getStatusButtonClass(
                             status,
                             evaluation.status === status,
@@ -310,42 +495,43 @@ export function ClauseChecklistStep({
                     )}
                   </td>
 
-                  {/* Column 3: Auto-Selected Audit Outcome */}
-                  <td className="px-3 py-2.5">
-                    <div
-                      className={`rounded border border-slate-200/80 border-l-3 px-2.5 py-1.5 ${getOutcomeAccentClass(
-                        evaluation.status,
-                      )}`}
-                    >
-                      {outcomeText ? (
-                        <p
-                          className={`leading-relaxed text-slate-700 ${
-                            isExpanded ? '' : 'line-clamp-3'
-                          }`}
-                        >
-                          {outcomeText}
-                        </p>
-                      ) : (
-                        <p className="italic text-slate-400">
-                          Select a status to populate the audit outcome.
-                        </p>
-                      )}
-                    </div>
-                  </td>
-
-                  {/* Column 4: Dedicated Auditor Remarks */}
-                  <td className="px-2.5 py-2">
-                    <textarea
-                      id={`remarks-grid-${clause.id}`}
-                      aria-label={`Auditor remarks for ${clause.title}`}
-                      rows={isExpanded ? 4 : 3}
-                      value={evaluation.remarks}
-                      onChange={(e) =>
-                        handleRemarksChange(clause.id, e.target.value)
-                      }
-                      placeholder="Objective evidence, records, or finding details..."
-                      className="block w-full resize-y rounded border border-slate-200 bg-white px-2 py-1.5 text-xs leading-snug text-slate-900 focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F] focus:outline-none"
-                    />
+                  {/* Column 3: Full Directly-Editable Audit Outcome */}
+                  <td className="px-3 py-2">
+                    {evaluation.status === null ? (
+                      <div className="rounded border border-dashed border-slate-200 bg-slate-50/60 px-3 py-2.5 italic text-slate-400">
+                        Select a status to populate and edit the audit outcome.
+                      </div>
+                    ) : (
+                      <div className="space-y-1">
+                        {isCustomized && (
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="rounded bg-sky-50 px-1.5 py-0.5 text-[0.625rem] font-semibold text-sky-700">
+                              Edited
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => handleResetOutcome(clause.id)}
+                              className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[0.6875rem] font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+                              title="Restore standard audit outcome text"
+                            >
+                              <RotateCcw className="h-3 w-3" />
+                              <span>Reset to default</span>
+                            </button>
+                          </div>
+                        )}
+                        <AutoResizeTextarea
+                          id={`outcome-grid-${clause.id}`}
+                          ariaLabel={`Audit outcome for ${clause.title}`}
+                          value={outcomeText}
+                          layoutTick={layoutTick}
+                          onChange={(val) => handleOutcomeChange(clause, val)}
+                          placeholder="Enter audit outcome, verified activities, records, or finding details..."
+                          className={`block w-full resize-none overflow-hidden rounded border border-slate-200 border-l-3 px-2.5 py-1.5 text-xs leading-relaxed text-slate-800 transition focus:border-[#1E3A5F] focus:bg-white focus:ring-1 focus:ring-[#1E3A5F] focus:outline-none ${getOutcomeAccentClass(
+                            evaluation.status,
+                          )}`}
+                        />
+                      </div>
+                    )}
                   </td>
                 </tr>
               );
@@ -358,7 +544,8 @@ export function ClauseChecklistStep({
       <div className="divide-y divide-slate-200 lg:hidden">
         {visibleClauses.map((clause) => {
           const evaluation = getClauseEvaluation(evaluations, clause.id);
-          const outcomeText = resolveOutcomeText(clause, evaluation.status);
+          const outcomeText = getEffectiveOutcomeText(clause, evaluation);
+          const isCustomized = hasCustomOutcome(clause, evaluation);
           const statuses: readonly ClauseStatus[] = clause.supportsNotApplicable
             ? [...STANDARD_STATUSES, 'N/A']
             : STANDARD_STATUSES;
@@ -395,7 +582,7 @@ export function ClauseChecklistStep({
                     <button
                       key={status}
                       type="button"
-                      onClick={() => handleStatusChange(clause, status)}
+                      onClick={() => handleStatusClick(clause, status)}
                       className={`rounded border px-2.5 py-1 text-xs font-semibold transition ${getStatusButtonClass(
                         status,
                         evaluation.status === status,
@@ -408,7 +595,9 @@ export function ClauseChecklistStep({
 
                 {showNcToggle && (
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-medium text-slate-600">NC:</span>
+                    <span className="text-xs font-medium text-slate-600">
+                      NC:
+                    </span>
                     <div className="inline-flex rounded border border-slate-200 bg-white p-0.5">
                       {(['Open', 'Closed'] as const).map((ncOption) => {
                         const active = evaluation.ncStatus === ncOption;
@@ -439,37 +628,139 @@ export function ClauseChecklistStep({
               {clause.id === '8.3' && evaluation.status === 'N/A' && (
                 <div className="flex items-center gap-1.5 rounded border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700">
                   <Info className="h-3.5 w-3.5 shrink-0 text-slate-500" />
-                  <span>Sub-clauses 8.3.1 – 8.3.6 are hidden while 8.3 is N/A.</span>
+                  <span>
+                    Sub-clauses 8.3.1 – 8.3.6 are hidden while 8.3 is N/A.
+                  </span>
                 </div>
               )}
 
-              <div
-                className={`rounded border border-slate-200 border-l-3 px-3 py-2 text-xs ${getOutcomeAccentClass(
-                  evaluation.status,
-                )}`}
-              >
-                {outcomeText ? (
-                  <p className="leading-relaxed text-slate-700">{outcomeText}</p>
-                ) : (
-                  <p className="italic text-slate-400">
-                    Select a status above to populate the audit outcome.
-                  </p>
-                )}
-              </div>
-
-              <textarea
-                id={`remarks-mobile-${clause.id}`}
-                aria-label={`Auditor remarks for ${clause.title}`}
-                rows={2}
-                value={evaluation.remarks}
-                onChange={(e) => handleRemarksChange(clause.id, e.target.value)}
-                placeholder="Auditor remarks / objective evidence..."
-                className="block w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900 focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F] focus:outline-none"
-              />
+              {evaluation.status === null ? (
+                <div className="rounded border border-dashed border-slate-200 bg-slate-50/60 px-3 py-2 text-xs italic text-slate-400">
+                  Select a status above to populate and edit the audit outcome.
+                </div>
+              ) : (
+                <div className="space-y-1">
+                  {isCustomized && (
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded bg-sky-50 px-1.5 py-0.5 text-[0.625rem] font-semibold text-sky-700">
+                        Edited
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleResetOutcome(clause.id)}
+                        className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[0.6875rem] font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+                      >
+                        <RotateCcw className="h-3 w-3" />
+                        <span>Reset to default</span>
+                      </button>
+                    </div>
+                  )}
+                  <AutoResizeTextarea
+                    id={`outcome-mobile-${clause.id}`}
+                    ariaLabel={`Audit outcome for ${clause.title}`}
+                    value={outcomeText}
+                    layoutTick={layoutTick}
+                    onChange={(val) => handleOutcomeChange(clause, val)}
+                    placeholder="Enter audit outcome, verified activities, records, or finding details..."
+                    className={`block w-full resize-none overflow-hidden rounded border border-slate-200 border-l-3 px-2.5 py-2 text-xs leading-relaxed text-slate-800 focus:border-[#1E3A5F] focus:bg-white focus:ring-1 focus:ring-[#1E3A5F] focus:outline-none ${getOutcomeAccentClass(
+                      evaluation.status,
+                    )}`}
+                  />
+                </div>
+              )}
             </article>
           );
         })}
       </div>
+
+      {/* Confirmation Modal when Switching Status on a Customized Outcome */}
+      {pendingStatusChange && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="status-switch-modal-title"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setPendingStatusChange(null);
+            }
+          }}
+        >
+          <div className="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
+            <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 text-amber-600" />
+                <h3
+                  id="status-switch-modal-title"
+                  className="text-sm font-semibold text-slate-900"
+                >
+                  Replace Edited Audit Outcome?
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPendingStatusChange(null)}
+                className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+                aria-label="Cancel status change"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="space-y-2.5 px-5 py-4 text-xs leading-relaxed text-slate-600">
+              <p>
+                You have edited the Audit Outcome for{' '}
+                <strong className="text-slate-900">
+                  {pendingStatusChange.clause.title}
+                </strong>
+                .
+              </p>
+              <p>
+                Switching to{' '}
+                <strong className="text-slate-900">
+                  {pendingStatusChange.nextStatus}
+                </strong>{' '}
+                uses a different standard outcome statement. Would you like to
+                replace your text with the standard{' '}
+                <strong>{pendingStatusChange.nextStatus}</strong> statement or
+                keep your edited text?
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50 px-5 py-3">
+              <button
+                type="button"
+                onClick={() => {
+                  applyStatusUpdate(
+                    pendingStatusChange.clause,
+                    pendingStatusChange.nextStatus,
+                    true,
+                  );
+                  setPendingStatusChange(null);
+                }}
+                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+              >
+                Keep My Edited Text
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  applyStatusUpdate(
+                    pendingStatusChange.clause,
+                    pendingStatusChange.nextStatus,
+                    false,
+                  );
+                  setPendingStatusChange(null);
+                }}
+                className="rounded-lg bg-[#1E3A5F] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#162d4a]"
+              >
+                Replace with Standard Text
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

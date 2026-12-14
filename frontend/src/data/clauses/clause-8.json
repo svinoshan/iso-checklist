@@ -13,7 +13,8 @@
         "45001"
       ],
       "outcomeA": "Operational processes have been planned, implemented and controlled in accordance with established criteria and management system requirements. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Operational planning and control arrangements have been established and implemented; except for the findings listed in the List of Findings. The following records were assessed as the basis for the conclusion:"
+      "outcomeB": "Operational planning and control arrangements have been established and implemented; except for the findings listed in the List of Findings. The following records were assessed as the basis for the conclusion:",
+      "outcomeMajor": "Operational planning and control processes were found significantly ineffective or inadequately implemented, resulting in systemic failures affecting operational controls, compliance requirements and achievement of intended management system outcomes. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.1.2",
@@ -23,7 +24,8 @@
         "45001"
       ],
       "outcomeA": "Hazard elimination and risk reduction measures have been implemented using the hierarchy of controls. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Hazard elimination and risk control arrangements have been established and implemented; except for the findings listed in the List of Findings."
+      "outcomeB": "Hazard elimination and risk control arrangements have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Arrangements for eliminating hazards and reducing OH&S risks were found significantly ineffective, resulting in failure to apply appropriate risk reduction measures and the hierarchy of controls to significant workplace hazards. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.1.3",
@@ -33,7 +35,8 @@
         "45001"
       ],
       "outcomeA": "Changes affecting OH&S performance have been systematically evaluated and controlled. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Management of change arrangements have been established and implemented; except for the findings listed in the List of Findings."
+      "outcomeB": "Management of change arrangements have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "The management of change process was found significantly ineffective or inadequately established, resulting in uncontrolled changes affecting workplace hazards, OH&S risks and operational safety. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.1.4",
@@ -43,7 +46,8 @@
         "45001"
       ],
       "outcomeA": "Procurement, contractor and outsourcing processes have been effectively controlled to ensure OH&S requirements are identified, communicated and implemented, with appropriate measures established to manage associated hazards and risks. No nonconformities were identified. The conclusion is based on interviews with relevant personnel and verification of the following activities and records:",
-      "outcomeB": "Procurement, contractor and outsourcing controls have been established and implemented to address OH&S requirements and associated risks; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:"
+      "outcomeB": "Procurement, contractor and outsourcing controls have been established and implemented to address OH&S requirements and associated risks; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:",
+      "outcomeMajor": "Procurement, contractor and outsourcing controls were found significantly ineffective, resulting in systemic failures to identify, communicate and control OH&S requirements and associated risks arising from externally provided activities. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.2-ems-ohs",
@@ -54,7 +58,8 @@
         "45001"
       ],
       "outcomeA": "Emergency preparedness and response arrangements have been effectively established, implemented, tested and reviewed to manage potential emergency situations and minimize adverse environmental, health and safety impacts. No nonconformities were identified. The conclusion is based on interviews with relevant personnel and verification of the following activities and records:",
-      "outcomeB": "Emergency preparedness and response arrangements have been established and implemented, including identification of potential emergency situations, response planning, testing and review activities; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:"
+      "outcomeB": "Emergency preparedness and response arrangements have been established and implemented, including identification of potential emergency situations, response planning, testing and review activities; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:",
+      "outcomeMajor": "Emergency preparedness and response arrangements were found significantly inadequate or ineffective, resulting in failure to identify, prepare for or respond effectively to foreseeable emergency situations, potentially affecting environmental protection and worker safety. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.2-qms",
@@ -64,7 +69,8 @@
         "9001"
       ],
       "outcomeA": "Requirements for products and services have been adequately determined, reviewed and communicated. No nonconformities were identified. The conclusion is based on interviews with relevant personnel and verification of the following activities and records:",
-      "outcomeB": "Processes for determining and managing product and service requirements have been established and implemented; except for the findings listed in the List of Findings."
+      "outcomeB": "Processes for determining and managing product and service requirements have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Processes for determining, reviewing and communicating product and service requirements were found significantly ineffective, resulting in systemic failures affecting customer requirements, statutory and regulatory obligations and product or service conformity. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.2.1",
@@ -74,7 +80,8 @@
         "9001"
       ],
       "outcomeA": "Customer communication processes have been effectively established and implemented to ensure customer requirements and feedback are appropriately managed. No nonconformities were identified. The conclusion is based on interviews with relevant personnel and verification of the following activities and records:",
-      "outcomeB": "Customer communication processes have been established and implemented; except for the findings listed in the List of Findings."
+      "outcomeB": "Customer communication processes have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Customer communication arrangements were found significantly ineffective, resulting in systemic failures affecting communication of product and service information, customer requirements, contractual changes, complaints or customer feedback. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.2.2",
@@ -84,7 +91,8 @@
         "9001"
       ],
       "outcomeA": "Product and service requirements have been adequately determined and documented to ensure customer and applicable requirements are met. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Processes for determining product and service requirements have been established and implemented; except for the findings listed in the List of Findings."
+      "outcomeB": "Processes for determining product and service requirements have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Processes for determining product and service requirements were found significantly inadequate, resulting in failure to identify essential customer, statutory, regulatory or organizational requirements necessary to ensure product and service conformity. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.2.3",
@@ -94,7 +102,8 @@
         "9001"
       ],
       "outcomeA": "Product and service requirements are reviewed prior to commitment, ensuring capability to meet specified requirements. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Requirement review arrangements have been established and implemented; except for the findings listed in the List of Findings."
+      "outcomeB": "Requirement review arrangements have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Arrangements for reviewing product and service requirements before acceptance were found significantly ineffective, resulting in commitments being undertaken without adequately determining the organization's capability to meet specified customer and applicable requirements. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.2.4",
@@ -104,7 +113,8 @@
         "9001"
       ],
       "outcomeA": "Changes to customer and product requirements have been effectively reviewed, approved and communicated. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Requirement change controls have been established and implemented; except for the findings listed in the List of Findings."
+      "outcomeB": "Requirement change controls have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Processes for reviewing and communicating changes to product and service requirements were found significantly ineffective, resulting in uncontrolled changes affecting contractual obligations, operational activities or product and service conformity. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.3",
@@ -115,6 +125,7 @@
       ],
       "outcomeA": "Design and development arrangements were effectively established, implemented, and maintained to ensure products and services achieve intended requirements and outcomes. No nonconformities were identified. This conclusion is based on interviews, review of documented information, and verification of design planning, inputs, controls, reviews, verification/validation activities, outputs, and change management records.",
       "outcomeB": "Processes for design planning, inputs, outputs, reviews, verification, validation, and change control have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Design and development processes were found significantly ineffective or inadequately established, resulting in systemic failures affecting design planning, inputs, verification, validation, outputs or change controls necessary to ensure conformity with specified product and service requirements. Major nonconformities were identified and detailed in the List of Findings.",
       "supportsNotApplicable": true,
       "outcomeC": "Clause 8.3 is not applicable, as the organization does not perform design and development activities and operates solely to customer-provided specifications and requirements."
     },
@@ -127,6 +138,7 @@
       ],
       "outcomeA": "Design and development activities have been effectively managed to achieve intended product and service requirements. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
       "outcomeB": "Design and development controls have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "The organization failed to establish or effectively maintain appropriate design and development processes, resulting in significant deficiencies affecting the ability to ensure products and services meet specified requirements. Major nonconformities were identified and detailed in the List of Findings.",
       "parentClauseId": "8.3"
     },
     {
@@ -138,6 +150,7 @@
       ],
       "outcomeA": "Design and development activities have been planned with appropriate responsibilities, resources and controls. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
       "outcomeB": "Design and development planning arrangements have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Design and development planning arrangements were found significantly ineffective, resulting in failure to adequately determine design stages, responsibilities, resources, review activities, verification or validation requirements. Major nonconformities were identified and detailed in the List of Findings.",
       "parentClauseId": "8.3"
     },
     {
@@ -149,6 +162,7 @@
       ],
       "outcomeA": "Design and development inputs have been adequately defined, reviewed and maintained. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
       "outcomeB": "Design and development inputs have been determined and controlled; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Processes for determining and reviewing design and development inputs were found significantly ineffective, resulting in failure to establish essential functional, performance, statutory, regulatory or customer requirements necessary for effective design and development. Major nonconformities were identified and detailed in the List of Findings.",
       "parentClauseId": "8.3"
     },
     {
@@ -160,6 +174,7 @@
       ],
       "outcomeA": "Design and development controls have been effectively implemented to verify achievement of specified requirements. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
       "outcomeB": "Design and development control processes have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Design and development controls were found significantly ineffective, resulting in systemic failures to conduct appropriate reviews, verification or validation activities necessary to demonstrate that design outputs meet specified requirements and intended applications. Major nonconformities were identified and detailed in the List of Findings.",
       "parentClauseId": "8.3"
     },
     {
@@ -171,6 +186,7 @@
       ],
       "outcomeA": "Design and development outputs adequately meet specified input requirements and operational needs. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
       "outcomeB": "Design and development outputs have been established and controlled; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Design and development output controls were found significantly ineffective, resulting in failure to ensure outputs meet input requirements or provide adequate information for subsequent production, service provision and product acceptance activities. Major nonconformities were identified and detailed in the List of Findings.",
       "parentClauseId": "8.3"
     },
     {
@@ -182,6 +198,7 @@
       ],
       "outcomeA": "Design and development changes have been appropriately reviewed, controlled and approved. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
       "outcomeB": "Design change controls have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Design and development change controls were found significantly ineffective, resulting in uncontrolled modifications affecting product functionality, performance, safety or conformity with specified requirements. Major nonconformities were identified and detailed in the List of Findings.",
       "parentClauseId": "8.3"
     },
     {
@@ -192,7 +209,8 @@
         "9001"
       ],
       "outcomeA": "Externally provided processes, products and services have been effectively evaluated, controlled and monitored to ensure conformity with specified requirements and intended quality outcomes. No nonconformities were identified. The conclusion is based on interviews with relevant personnel and verification of the following activities and records:",
-      "outcomeB": "Controls for externally provided processes, products and services have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:"
+      "outcomeB": "Controls for externally provided processes, products and services have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:",
+      "outcomeMajor": "Processes for evaluating, selecting, monitoring and controlling external providers were found significantly ineffective, resulting in systemic failures affecting conformity of externally provided processes, products or services and achievement of intended quality outcomes. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.4.1",
@@ -202,7 +220,8 @@
         "9001"
       ],
       "outcomeA": "Appropriate controls have been established for externally provided processes, products and services to ensure conformity with requirements. No nonconformities were identified. The conclusion is based on interviews with relevant personnel and verification of the following activities and records:",
-      "outcomeB": "Controls for externally provided processes, products and services have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:"
+      "outcomeB": "Controls for externally provided processes, products and services have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:",
+      "outcomeMajor": "Controls for externally provided processes, products and services were found significantly inadequate, resulting in failure to ensure externally provided outputs conform to specified requirements and do not adversely affect product and service conformity. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.4.2",
@@ -212,7 +231,8 @@
         "9001"
       ],
       "outcomeA": "The type and extent of controls applied to external providers have been appropriately determined and implemented based on associated quality risks and impacts. No nonconformities were identified. The conclusion is based on interviews with relevant personnel and verification of the following activities and records:",
-      "outcomeB": "Criteria for determining and applying controls to external providers have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:"
+      "outcomeB": "Criteria for determining and applying controls to external providers have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:",
+      "outcomeMajor": "The organization failed to adequately determine or implement the type and extent of controls necessary for external providers, resulting in significant deficiencies affecting verification, supplier performance and conformity of externally provided products and services. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.4.3",
@@ -222,7 +242,8 @@
         "9001"
       ],
       "outcomeA": "Requirements communicated to external providers adequately define product, service, process and quality expectations to ensure conformity with specified requirements. No nonconformities were identified. The conclusion is based on interviews with relevant personnel and verification of the following activities and records:",
-      "outcomeB": "Requirements for externally provided products, services and processes have been communicated and controlled; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:"
+      "outcomeB": "Requirements for externally provided products, services and processes have been communicated and controlled; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:",
+      "outcomeMajor": "Processes for communicating requirements to external providers were found significantly ineffective, resulting in failure to communicate essential product, service, process, competence, verification or statutory and regulatory requirements necessary to ensure conformity. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.5",
@@ -232,7 +253,8 @@
         "9001"
       ],
       "outcomeA": "Production and service provision controls have been effectively established and implemented to ensure products and services conform to specified requirements. No nonconformities were identified. This conclusion is based on interviews, observation of activities, and verification of relevant records.",
-      "outcomeB": "Production and service provision controls were not fully effective in ensuring conformity of products and services to specified requirements. Deficiencies identified are detailed in the List of Findings."
+      "outcomeB": "Production and service provision controls were not fully effective in ensuring conformity of products and services to specified requirements. Deficiencies identified are detailed in the List of Findings.",
+      "outcomeMajor": "Production and service provision processes were found significantly ineffective or inadequately controlled, resulting in systemic failures affecting operational conditions, product identification, traceability, preservation or conformity with specified requirements. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.5.1",
@@ -242,7 +264,8 @@
         "9001"
       ],
       "outcomeA": "Production and service provision processes have been conducted under controlled conditions to ensure consistent achievement of specified requirements. No nonconformities were identified. The conclusion is based on interviews with relevant personnel and verification of the following activities and records:",
-      "outcomeB": "Controlled conditions for production and service provision have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:"
+      "outcomeB": "Controlled conditions for production and service provision have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:",
+      "outcomeMajor": "Production and service provision controls were found significantly ineffective, resulting in failure to maintain controlled operating conditions, adequate monitoring, competent personnel or appropriate process controls necessary to ensure consistent product and service conformity. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.5.2",
@@ -252,7 +275,8 @@
         "9001"
       ],
       "outcomeA": "Products, services and process outputs have been appropriately identified and traceability requirements have been effectively maintained where applicable. No nonconformities were identified. The conclusion is based on interviews with relevant personnel and verification of the following activities and records:",
-      "outcomeB": "Identification and traceability controls have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:"
+      "outcomeB": "Identification and traceability controls have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:",
+      "outcomeMajor": "Identification and traceability arrangements were found significantly ineffective, resulting in systemic failures affecting product identification, inspection status, batch traceability or the ability to demonstrate conformity with specified traceability requirements. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.5.3",
@@ -262,7 +286,8 @@
         "9001"
       ],
       "outcomeA": "Customer and external provider property has been appropriately identified, protected and controlled throughout its use or custody. No nonconformities were identified. The conclusion is based on interviews with relevant personnel and verification of the following activities and records:",
-      "outcomeB": "Controls for customer and external provider property have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:"
+      "outcomeB": "Controls for customer and external provider property have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:",
+      "outcomeMajor": "Controls for customer and external provider property were found significantly ineffective, resulting in systemic failures to identify, safeguard, protect or appropriately manage such property while under the organization's control. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.5.4",
@@ -272,7 +297,8 @@
         "9001"
       ],
       "outcomeA": "Appropriate preservation measures have been implemented to maintain product conformity and prevent deterioration or damage. No nonconformities were identified. The conclusion is based on interviews with relevant personnel and verification of the following activities and records:",
-      "outcomeB": "Product preservation controls have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:"
+      "outcomeB": "Product preservation controls have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:",
+      "outcomeMajor": "Product preservation controls were found significantly ineffective, resulting in widespread deficiencies affecting handling, storage, packaging, transportation or protection of products, with significant risk to product conformity and integrity. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.5.5",
@@ -282,7 +308,8 @@
         "9001"
       ],
       "outcomeA": "Post-delivery activities have been adequately determined and implemented in accordance with customer, statutory and organizational requirements. No nonconformities were identified. The conclusion is based on interviews with relevant personnel and verification of the following activities and records:",
-      "outcomeB": "Post-delivery activities and associated controls have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:"
+      "outcomeB": "Post-delivery activities and associated controls have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:",
+      "outcomeMajor": "Post-delivery arrangements were found significantly ineffective or inadequately implemented, resulting in failure to fulfil applicable customer, statutory, regulatory, warranty or servicing obligations affecting product and service conformity. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.5.6",
@@ -292,7 +319,8 @@
         "9001"
       ],
       "outcomeA": "Changes affecting production and service provision have been appropriately reviewed, approved and controlled to maintain product and service conformity. No nonconformities were identified. The conclusion is based on interviews with relevant personnel and verification of the following activities and records:",
-      "outcomeB": "Change control processes for production and service provision have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:"
+      "outcomeB": "Change control processes for production and service provision have been established and implemented; except for the findings listed in the List of Findings. The following activities and records were assessed as the basis for the conclusion:",
+      "outcomeMajor": "Controls for changes affecting production and service provision were found significantly ineffective, resulting in uncontrolled modifications to processes, materials, equipment or operational conditions that compromise product and service conformity. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.6",
@@ -302,7 +330,8 @@
         "9001"
       ],
       "outcomeA": "Product and service releases are supported by appropriate verification activities and authorization records. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Release controls have been established and implemented; except for the findings listed in the List of Findings."
+      "outcomeB": "Release controls have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Product and service release controls were found significantly ineffective, resulting in products or services being released without adequate verification of specified acceptance criteria or appropriate authorization, creating significant uncertainty regarding conformity. Major nonconformities were identified and detailed in the List of Findings."
     },
     {
       "id": "8.7",
@@ -312,7 +341,8 @@
         "9001"
       ],
       "outcomeA": "Nonconforming outputs have been effectively identified, controlled and appropriately addressed. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Nonconformity control arrangements have been established and implemented; except for the findings listed in the List of Findings."
+      "outcomeB": "Nonconformity control arrangements have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Processes for identifying, controlling and dispositioning nonconforming outputs were found significantly ineffective, resulting in systemic failures to prevent unintended use, processing or delivery of nonconforming products and services. Major nonconformities were identified and detailed in the List of Findings."
     }
   ]
 }

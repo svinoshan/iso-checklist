@@ -323,7 +323,7 @@ export function MergeDraftModal({
                             </span>
                           </div>
                           <p className="mt-1 line-clamp-2 text-[0.6875rem] text-slate-600">
-                            {conflict.current.remarks.trim() || 'No remarks'}
+                            {conflict.currentOutcome || 'No audit outcome'}
                           </p>
                         </button>
 
@@ -348,7 +348,7 @@ export function MergeDraftModal({
                             </span>
                           </div>
                           <p className="mt-1 line-clamp-2 text-[0.6875rem] text-slate-600">
-                            {conflict.incoming.remarks.trim() || 'No remarks'}
+                            {conflict.incomingOutcome || 'No audit outcome'}
                           </p>
                         </button>
                       </div>
