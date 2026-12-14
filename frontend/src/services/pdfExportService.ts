@@ -5,8 +5,8 @@ import {
   extractFindingsList,
   formatDisplayDate,
   getClauseEvaluation,
+  getEffectiveOutcomeText,
   getVisibleClausesForSheet,
-  resolveOutcomeText,
 } from '../domain/auditRules';
 import type {
   AuditConfig,
@@ -808,12 +808,12 @@ function drawFindingsAndConclusionSection(
       startY: y,
       rowPageBreak: 'avoid',
       margin: { left: MARGIN_X, right: MARGIN_X, top: TOP_CONTENT_Y, bottom: 18 },
-      head: [['#', 'Clause', 'Finding Type', 'Auditor Remarks']],
+      head: [['#', 'Clause', 'Finding Type', 'Audit Outcome']],
       body: findings.map((f) => [
         String(f.findingNumber),
         f.clauseTitle,
         f.findingType,
-        f.remarks || '-',
+        f.auditOutcome || '-',
       ]),
       styles: {
         font: 'helvetica',
@@ -835,9 +835,9 @@ function drawFindingsAndConclusionSection(
       },
       columnStyles: {
         0: { cellWidth: 10, halign: 'center' },
-        1: { cellWidth: 54, fontStyle: 'bold' },
-        2: { cellWidth: 26, halign: 'center', fontStyle: 'bold' },
-        3: { cellWidth: CONTENT_W - 90 },
+        1: { cellWidth: 46, fontStyle: 'bold' },
+        2: { cellWidth: 24, halign: 'center', fontStyle: 'bold' },
+        3: { cellWidth: CONTENT_W - 80 },
       },
       didParseCell(data) {
         if (data.section === 'body' && data.column.index === 2) {
@@ -891,29 +891,47 @@ function drawFindingsAndConclusionSection(
 
   y += 4;
 
-  // Certification Recommendation
-  y = ensurePageSpace(doc, y, 36);
+  // Certification Recommendation (Display ONLY the selected option in PDF)
+  const selectedRec = config.recommendations.find(
+    (option) => option.id === report.conclusion.certificationRecommendation,
+  );
+  const recLabel = selectedRec ? selectedRec.label : 'Not selected';
+  doc.setFont('helvetica', selectedRec ? 'bold' : 'italic');
+  doc.setFontSize(9);
+  const recLines = doc.splitTextToSize(
+    recLabel,
+    CONTENT_W - (selectedRec ? 14 : 8),
+  ) as string[];
+  const recBoxH = Math.max(11, recLines.length * 4.5 + 6);
+
+  y = ensurePageSpace(doc, y, 7 + recBoxH + 4);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9.5);
   doc.setTextColor(...CU_NAVY);
   doc.text('Certification Recommendation', MARGIN_X, y);
-  y += 5;
+  y += 3.5;
 
-  for (const option of config.recommendations) {
-    const selected = report.conclusion.certificationRecommendation === option.id;
-    doc.setFont('helvetica', selected ? 'bold' : 'normal');
+  doc.setFillColor(...(selectedRec ? CU_SOFT_BG : WHITE));
+  doc.setDrawColor(...BORDER_LIGHT);
+  doc.setLineWidth(0.25);
+  doc.roundedRect(MARGIN_X, y, CONTENT_W, recBoxH, 1.2, 1.2, 'FD');
+
+  if (selectedRec) {
+    doc.setFillColor(...CU_BLUE);
+    doc.rect(MARGIN_X, y, 2, recBoxH, 'F');
+    drawRadioCircle(doc, MARGIN_X + 6.5, y + 5.6, true);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(...CU_NAVY);
+    doc.text(recLines, MARGIN_X + 10.5, y + 6.7);
+  } else {
+    doc.setFont('helvetica', 'italic');
     doc.setFontSize(8.5);
-    const lines = doc.splitTextToSize(option.label, CONTENT_W - 7) as string[];
-    const rowH = Math.max(5.4, lines.length * 4 + 1.5);
-
-    y = ensurePageSpace(doc, y, rowH);
-    drawRadioCircle(doc, MARGIN_X + 1.8, y - 1.1, selected);
-    doc.setTextColor(...(selected ? CU_NAVY : TEXT_MUTED));
-    doc.text(lines, MARGIN_X + 5.5, y);
-    y += rowH;
+    doc.setTextColor(...TEXT_MUTED);
+    doc.text(recLines, MARGIN_X + 4, y + 6.5);
   }
 
-  y += 4;
+  y += recBoxH + 5;
 
   // Auditor Declaration & Follow-up Box
   const declText = config.staticContent.auditorDeclarationText;
@@ -974,9 +992,9 @@ function drawFindingsAndConclusionSection(
 
 function estimateClauseRowHeight(
   doc: jsPDF,
-  row: readonly [string, string, string, string, string],
+  row: readonly [string, string, string, string],
 ): number {
-  const colWidths: readonly number[] = [26, 34, 16, 54, 32];
+  const colWidths: readonly number[] = [28, 40, 18, 80];
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7.6);
 
@@ -1013,17 +1031,17 @@ function drawClauseEvaluationSections(
       continue;
     }
 
-    const bodyRows: [string, string, string, string, string][] =
-      visibleClauses.map((clause) => {
+    const bodyRows: [string, string, string, string][] = visibleClauses.map(
+      (clause) => {
         const evaluation = getClauseEvaluation(report.evaluations, clause.id);
         return [
           clause.title,
           clause.description,
           evaluation.status ?? '-',
-          resolveOutcomeText(clause, evaluation.status) || '-',
-          evaluation.remarks.trim() || '-',
+          getEffectiveOutcomeText(clause, evaluation).trim() || '-',
         ];
-      });
+      },
+    );
 
     const firstRow = bodyRows[0];
     const firstRowHeight = firstRow ? estimateClauseRowHeight(doc, firstRow) : 20;
@@ -1044,15 +1062,7 @@ function drawClauseEvaluationSections(
       startY: y,
       rowPageBreak: 'avoid',
       margin: { left: MARGIN_X, right: MARGIN_X, top: TOP_CONTENT_Y, bottom: 18 },
-      head: [
-        [
-          'Clause',
-          'Clause Description',
-          'Audit Status',
-          'Audit Outcome',
-          'Auditor Remarks',
-        ],
-      ],
+      head: [['Clause', 'Clause Description', 'Audit Status', 'Audit Outcome']],
       body: bodyRows,
       styles: {
         font: 'helvetica',
@@ -1073,11 +1083,10 @@ function drawClauseEvaluationSections(
         fillColor: rgb(ALT_ROW_BG),
       },
       columnStyles: {
-        0: { cellWidth: 30, fontStyle: 'bold' },
-        1: { cellWidth: 38 },
-        2: { cellWidth: 20, halign: 'center', fontStyle: 'bold' },
-        3: { cellWidth: 58 },
-        4: { cellWidth: 36 },
+        0: { cellWidth: 32, fontStyle: 'bold' },
+        1: { cellWidth: 44 },
+        2: { cellWidth: 22, halign: 'center', fontStyle: 'bold' },
+        3: { cellWidth: 84 },
       },
       didParseCell(data) {
         if (data.section === 'body' && data.column.index === 2) {

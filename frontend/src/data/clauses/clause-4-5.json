@@ -13,7 +13,8 @@
         "45001"
       ],
       "outcomeA": "The process is considered to be effective and no nonconformities towards the requirements of the standard were identified. The conclusion is based on interviews with relevant managers and verification of the following activities and records:",
-      "outcomeB": "The process is considered effective and in compliance with the standard, except for the findings listed in the List of Findings. The following records were assessed as basis for the conclusion:"
+      "outcomeB": "The process is considered effective and in compliance with the standard, except for the findings listed in the List of Findings. The following records were assessed as basis for the conclusion:",
+      "outcomeMajor": "The process for identifying, monitoring, and reviewing relevant internal and external issues is absent or significantly ineffective, indicating a systemic failure to address factors affecting the management system's intended outcomes. A major nonconformity was identified, supported by interviews and verification of relevant activities and records, as detailed in the List of Findings."
     },
     {
       "id": "4.2",
@@ -25,7 +26,8 @@
         "45001"
       ],
       "outcomeA": "Relevant interested parties and their applicable requirements have been sufficiently identified, reviewed, and considered within the management system. No nonconformities were identified. The conclusion is based on interviews and verification of applicable records and activities.",
-      "outcomeB": "Interested parties and their requirements have been identified; however, the findings listed in the List of Findings indicate gaps in determining, monitoring, or addressing applicable requirements. The conclusion is based on interviews and verification of relevant records."
+      "outcomeB": "Interested parties and their requirements have been identified; however, the findings listed in the List of Findings indicate gaps in determining, monitoring, or addressing applicable requirements. The conclusion is based on interviews and verification of relevant records.",
+      "outcomeMajor": "The process for identifying and addressing relevant interested parties and their applicable requirements is absent or significantly ineffective, resulting in a systemic failure to consider requirements affecting management system performance and compliance obligations. A major nonconformity was identified, as detailed in the List of Findings."
     },
     {
       "id": "4.3",
@@ -37,7 +39,8 @@
         "45001"
       ],
       "outcomeA": "The scope of the management system is clearly defined, documented, and appropriate to the organization's activities, products and services. No nonconformities were identified. The conclusion is based on interviews and review of documented information.",
-      "outcomeB": "The management system scope has been established; however, the findings listed in the List of Findings indicate deficiencies affecting its completeness or suitability. The conclusion is based on verified records and discussions with responsible personnel."
+      "outcomeB": "The management system scope has been established; however, the findings listed in the List of Findings indicate deficiencies affecting its completeness or suitability. The conclusion is based on verified records and discussions with responsible personnel.",
+      "outcomeMajor": "The management system processes and their interactions have not been adequately established, implemented, or maintained, indicating a systemic failure in process control and integration that compromises the achievement of intended outcomes. A major nonconformity was identified, as detailed in the List of Findings."
     },
     {
       "id": "4.4",
@@ -49,7 +52,8 @@
         "45001"
       ],
       "outcomeA": "Management system processes, interactions, responsibilities, inputs, outputs, controls, and performance measures have been suitably established and maintained. No nonconformities were identified. This conclusion is based on interviews and verification of process-related records.",
-      "outcomeB": "Management system processes have been established; however, the findings listed in the List of Findings indicate gaps affecting process control, implementation, or intended results. The conclusion is based on review of relevant activities and records."
+      "outcomeB": "Management system processes have been established; however, the findings listed in the List of Findings indicate gaps affecting process control, implementation, or intended results. The conclusion is based on review of relevant activities and records.",
+      "outcomeMajor": "The management system processes and their interactions have not been adequately established, implemented, or maintained, indicating a systemic failure in process control and integration that compromises the achievement of intended outcomes. A major nonconformity was identified, as detailed in the List of Findings."
     },
     {
       "id": "5.1",
@@ -61,7 +65,8 @@
         "45001"
       ],
       "outcomeA": "Top management demonstrates leadership and commitment by aligning the management system with the organization's direction, integrating requirements into business processes, providing resources, promoting accountability, ethics, risk-based thinking, stakeholder focus, and continual improvement. No nonconformities were identified. The conclusion is based on interviews and verification of relevant activities and records.",
-      "outcomeB": "Leadership arrangements are established; however, identified findings indicate weaknesses affecting effective implementation and achievement of intended outcomes."
+      "outcomeB": "Leadership arrangements are established; however, identified findings indicate weaknesses affecting effective implementation and achievement of intended outcomes.",
+      "outcomeMajor": "Top management has failed to demonstrate effective leadership and commitment to the management system, resulting in significant deficiencies in accountability, resource provision, integration of requirements, or achievement of intended outcomes. A major nonconformity was identified, as detailed in the List of Findings."
     },
     {
       "id": "5.2",
@@ -73,7 +78,8 @@
         "45001"
       ],
       "outcomeA": "The policy is appropriate, communicated, understood, maintained, and supports objectives, applicable requirements, and continual improvement. No nonconformities were identified. This conclusion is based on interviews and verification of process-related records.",
-      "outcomeB": "The policy is established; however, identified findings indicate deficiencies affecting its suitability, implementation, communication, or alignment with management system requirements."
+      "outcomeB": "The policy is established; however, identified findings indicate deficiencies affecting its suitability, implementation, communication, or alignment with management system requirements.",
+      "outcomeMajor": "The management system policy is absent, significantly inadequate, or not effectively implemented and communicated, indicating a systemic failure to establish and maintain the required commitments and organizational direction. A major nonconformity was identified, as detailed in the List of Findings."
     },
     {
       "id": "5.3",
@@ -85,7 +91,8 @@
         "45001"
       ],
       "outcomeA": "Responsibilities, authorities and accountabilities for management system processes have been clearly assigned, communicated, and understood. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Organizational job roles, responsibilities and authorities assigned; except for the findings listed in the List of Findings. The following records were assessed as basis for the conclusion:"
+      "outcomeB": "Organizational job roles, responsibilities and authorities assigned; except for the findings listed in the List of Findings. The following records were assessed as basis for the conclusion:",
+      "outcomeMajor": "Responsibilities, authorities, and accountabilities for critical management system functions have not been adequately assigned or communicated, resulting in significant failures in process ownership, decision-making, and effective system implementation. A major nonconformity was identified, as detailed in the List of Findings."
     },
     {
       "id": "5.4",
@@ -95,7 +102,8 @@
         "45001"
       ],
       "outcomeA": "Worker consultation and participation processes are effectively implemented, enabling employees and worker representatives to contribute to OH&S decision-making and improvement activities. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Consultation and participation arrangements are established; however, the findings listed in the List of Findings indicate limitations affecting effective worker involvement and engagement."
+      "outcomeB": "Consultation and participation arrangements are established; however, the findings listed in the List of Findings indicate limitations affecting effective worker involvement and engagement.",
+      "outcomeMajor": "Arrangements for worker consultation and participation are absent or significantly ineffective, resulting in a systemic failure to involve workers in OH&S decision-making, hazard identification, risk assessment, and improvement activities. A major nonconformity was identified, as detailed in the List of Findings."
     }
   ]
 }

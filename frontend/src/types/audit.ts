@@ -90,6 +90,7 @@ export interface ClauseDefinition {
   parentClauseId?: string;
   outcomeA: string;
   outcomeB: string;
+  outcomeMajor: string;
   outcomeC?: string;
 }
 
@@ -103,7 +104,7 @@ export interface ClauseSheetDefinition {
 export interface ClauseEvaluation {
   status: ClauseStatus | null;
   ncStatus: NcResolutionStatus;
-  remarks: string;
+  customOutcome: string | null;
 }
 
 export interface AuditDetails {
@@ -162,7 +163,7 @@ export interface FindingRecord {
   clauseTitle: string;
   findingType: 'Major NC' | 'Minor NC' | 'Observation';
   ncStatus: NcResolutionStatus | '—';
-  remarks: string;
+  auditOutcome: string;
 }
 
 export interface AuditDraftSummary {

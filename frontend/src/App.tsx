@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { CheckCircle2, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AccessibilityWidget } from './components/AccessibilityWidget';
 import { AuditDetailsStep } from './components/AuditDetailsStep';
 import { AuditIntroductionStep } from './components/AuditIntroductionStep';
@@ -7,6 +7,7 @@ import { ClauseChecklistStep } from './components/ClauseChecklistStep';
 import { DraftsModal } from './components/DraftsModal';
 import { FindingsConclusionStep } from './components/FindingsConclusionStep';
 import { HeaderBar } from './components/HeaderBar';
+import { MergeDraftModal } from './components/MergeDraftModal';
 import { NewAuditModal } from './components/NewAuditModal';
 import { StepNavigation } from './components/StepNavigation';
 import { AUDIT_CONFIG, CLAUSE_SHEETS } from './data/clauses';
@@ -17,6 +18,12 @@ import {
   extractFindingsList,
   validateAuditReportForExport,
 } from './domain/auditRules';
+import {
+  analyzeDraftMerge,
+  applyDraftMerge,
+  type DraftMergePreview,
+  type MergeOptions,
+} from './domain/draftMerge';
 import {
   auditRepository,
   downloadDraftJsonFile,
@@ -48,6 +55,12 @@ export default function App() {
   const [drafts, setDrafts] = useState<AuditDraftSummary[]>([]);
   const [isDraftsOpen, setIsDraftsOpen] = useState(false);
   const [isNewAuditModalOpen, setIsNewAuditModalOpen] = useState(false);
+  const [pendingMerge, setPendingMerge] = useState<{
+    fileName: string;
+    incoming: AuditReport;
+    preview: DraftMergePreview;
+  } | null>(null);
+  const [mergeNotice, setMergeNotice] = useState<string | null>(null);
   const [exportingFormat, setExportingFormat] = useState<ExportFormat | null>(
     null,
   );
@@ -96,6 +109,16 @@ export default function App() {
     }, 350);
     return () => window.clearTimeout(timer);
   }, [report, isLoaded]);
+
+  useEffect(() => {
+    if (!mergeNotice) {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setMergeNotice(null);
+    }, 7000);
+    return () => window.clearTimeout(timer);
+  }, [mergeNotice]);
 
   const summary = useMemo(
     () =>
@@ -151,6 +174,7 @@ export default function App() {
     setReport(createEmptyAuditReport());
     setActiveStep('audit-details');
     setExportError(null);
+    setMergeNotice(null);
     setIsNewAuditModalOpen(false);
   };
 
@@ -169,6 +193,7 @@ export default function App() {
       setReport(loaded);
       setActiveStep('audit-details');
       setExportError(null);
+      setMergeNotice(null);
     }
   };
 
@@ -179,6 +204,7 @@ export default function App() {
     if (id === report.id) {
       const nextDraft = await auditRepository.getActiveDraft();
       setReport(nextDraft ?? createEmptyAuditReport());
+      setMergeNotice(null);
     }
   };
 
@@ -190,6 +216,61 @@ export default function App() {
     setDrafts(updatedList);
     setActiveStep('audit-details');
     setExportError(null);
+    setMergeNotice(null);
+  };
+
+  const handlePrepareMerge = async (file: File) => {
+    const incoming = await readDraftJsonFile(file);
+    const preview = analyzeDraftMerge(report, incoming, CLAUSE_SHEETS);
+    setPendingMerge({ fileName: file.name, incoming, preview });
+  };
+
+  const handleConfirmMerge = (options: MergeOptions) => {
+    if (!pendingMerge) {
+      return;
+    }
+    const merged = applyDraftMerge(
+      report,
+      pendingMerge.incoming,
+      pendingMerge.preview,
+      options,
+    );
+    const overrides = pendingMerge.preview.conflicts.filter(
+      (c) => options.conflictResolutions[c.clauseId] === 'use-incoming',
+    ).length;
+    const mergedClauseCount = pendingMerge.preview.additions.length + overrides;
+
+    const mergedParts: string[] = [];
+    if (mergedClauseCount > 0) {
+      mergedParts.push(
+        `${mergedClauseCount} clause evaluation${mergedClauseCount === 1 ? '' : 's'}`,
+      );
+    }
+    if (
+      options.fillBlankDetailsAndIntro &&
+      pendingMerge.preview.fillableDetailFieldsCount > 0
+    ) {
+      mergedParts.push('Audit Details & Introduction');
+    }
+    if (
+      options.fillBlankConclusion &&
+      pendingMerge.preview.fillableConclusionFieldsCount > 0
+    ) {
+      mergedParts.push('Findings & Conclusion');
+    }
+    if (
+      options.includeMissingSchemes &&
+      pendingMerge.preview.missingSchemesInCurrent.length > 0
+    ) {
+      mergedParts.push('ISO scheme settings');
+    }
+
+    setReport(merged);
+    setPendingMerge(null);
+    setExportError(null);
+    setMergeNotice(
+      `Merged ${mergedParts.length > 0 ? mergedParts.join(', ') : 'draft settings'} from ${pendingMerge.fileName} into the current audit.`,
+    );
   };
 
   const handleExportExcel = async () => {
@@ -265,6 +346,23 @@ export default function App() {
       />
 
       <main className="mx-auto max-w-[1600px] px-4 pt-4 pb-16 sm:px-5">
+        {mergeNotice && (
+          <div className="mb-3 flex items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-800">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+              <span>{mergeNotice}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setMergeNotice(null)}
+              className="rounded p-0.5 text-emerald-600 transition hover:bg-emerald-100"
+              aria-label="Dismiss merge notice"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
+
         {exportError && (
           <div className="mb-3 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
             {exportError}
@@ -293,6 +391,7 @@ export default function App() {
 
           {activeClauseSheet && (
             <ClauseChecklistStep
+              key={activeClauseSheet.id}
               sheet={activeClauseSheet}
               selectedSchemes={report.details.schemes}
               evaluations={report.evaluations}
@@ -355,7 +454,17 @@ export default function App() {
         onDeleteDraft={(id) => void handleDeleteDraft(id)}
         onExportJson={() => downloadDraftJsonFile(report)}
         onImportJson={handleImportDraftJson}
+        onPrepareMerge={handlePrepareMerge}
       />
+
+      {pendingMerge && (
+        <MergeDraftModal
+          fileName={pendingMerge.fileName}
+          preview={pendingMerge.preview}
+          onCancel={() => setPendingMerge(null)}
+          onConfirmMerge={handleConfirmMerge}
+        />
+      )}
 
       <NewAuditModal
         isOpen={isNewAuditModalOpen}

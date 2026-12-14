@@ -105,7 +105,7 @@ export function FindingsConclusionStep({
                     <th className="px-3 py-1.5">Clause</th>
                     <th className="px-3 py-1.5">Type</th>
                     <th className="px-3 py-1.5">NC Status</th>
-                    <th className="px-3 py-1.5">Auditor Remarks</th>
+                    <th className="px-3 py-1.5">Audit Outcome</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 bg-white">
@@ -145,9 +145,11 @@ export function FindingsConclusionStep({
                           </span>
                         )}
                       </td>
-                      <td className="max-w-md px-3 py-1.5 text-slate-600">
-                        {finding.remarks || (
-                          <span className="italic text-slate-400">No remarks</span>
+                      <td className="max-w-lg px-3 py-1.5 text-slate-600">
+                        {finding.auditOutcome || (
+                          <span className="italic text-slate-400">
+                            No outcome
+                          </span>
                         )}
                       </td>
                     </tr>

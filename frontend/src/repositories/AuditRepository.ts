@@ -91,10 +91,14 @@ function parseEvaluations(value: unknown): Record<string, ClauseEvaluation> {
         ? (rawNcStatus as NcResolutionStatus)
         : 'Open';
 
+    const rawCustomOutcome = rawEval['customOutcome'];
+    const customOutcome: string | null =
+      typeof rawCustomOutcome === 'string' ? rawCustomOutcome : null;
+
     result[clauseId] = {
       status,
       ncStatus,
-      remarks: asString(rawEval['remarks']),
+      customOutcome,
     };
   }
   return result;

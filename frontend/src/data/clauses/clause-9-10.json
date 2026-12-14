@@ -13,7 +13,8 @@
         "45001"
       ],
       "outcomeA": "Monitoring, measurement, analysis and evaluation activities have been effectively implemented to support performance assessment and decision-making. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Performance monitoring and evaluation processes have been established and implemented; except for the findings listed in the List of Findings."
+      "outcomeB": "Performance monitoring and evaluation processes have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Monitoring, measurement, analysis and evaluation processes were found significantly ineffective or inadequately implemented, resulting in systemic deficiencies affecting performance evaluation and achievement of intended management system outcomes. Major nonconformities were identified and detailed in the List of Findings. The conclusion is based on interviews and verification of relevant activities and records."
     },
     {
       "id": "9.1.2-9001",
@@ -23,7 +24,8 @@
         "9001"
       ],
       "outcomeA": "Customer satisfaction information is monitored and evaluated to support continual improvement and customer focus. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Customer satisfaction monitoring arrangements have been established and implemented; except for the findings listed in the List of Findings."
+      "outcomeB": "Customer satisfaction monitoring arrangements have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "The process for monitoring and evaluating customer perceptions was found significantly ineffective or inadequately established, resulting in an inability to adequately determine customer satisfaction and evaluate fulfilment of customer requirements. Major nonconformities were identified and detailed in the List of Findings. The conclusion is based on interviews and verification of relevant activities and records."
     },
     {
       "id": "9.1.2-14001-45001",
@@ -34,7 +36,8 @@
         "45001"
       ],
       "outcomeA": "Compliance obligations have been periodically evaluated and evidence of compliance has been maintained. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Compliance evaluation arrangements have been established and implemented; except for the findings listed in the List of Findings."
+      "outcomeB": "Compliance evaluation arrangements have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "The process for evaluating compliance with applicable legal and other requirements was found significantly ineffective or inadequately implemented, resulting in systemic deficiencies affecting compliance status determination and fulfilment of applicable obligations. Major nonconformities were identified and detailed in the List of Findings. The conclusion is based on interviews and verification of relevant activities and records."
     },
     {
       "id": "9.1.3-9001",
@@ -44,7 +47,8 @@
         "9001"
       ],
       "outcomeA": "Monitoring, measurement, analysis and evaluation activities were effectively implemented to assess QMS performance and effectiveness. Results supported decision-making and continual improvement, and no nonconformities were identified. The conclusion is based on interviews and verification of relevant activities and records.",
-      "outcomeB": "Monitoring, measurement, analysis and evaluation processes were established and implemented; however, effective evaluation of QMS performance, objectives, customer satisfaction, process effectiveness, product conformity, and actions taken was not fully demonstrated. Refer to the List of Findings."
+      "outcomeB": "Monitoring, measurement, analysis and evaluation processes were established and implemented; however, effective evaluation of QMS performance, objectives, customer satisfaction, process effectiveness, product conformity, and actions taken was not fully demonstrated. Refer to the List of Findings.",
+      "outcomeMajor": "Analysis and evaluation processes were found significantly ineffective, resulting in systemic deficiencies affecting assessment of QMS performance, customer satisfaction, product and service conformity, process effectiveness and actions addressing risks and opportunities. Major nonconformities were identified and detailed in the List of Findings. The conclusion is based on interviews and verification of relevant activities and records."
     },
     {
       "id": "9.2",
@@ -56,7 +60,8 @@
         "45001"
       ],
       "outcomeA": "Internal audits have been planned and conducted at defined intervals and provide information on management system performance. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Internal audit arrangements have been established and implemented; except for the findings listed in the List of Findings."
+      "outcomeB": "Internal audit arrangements have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "The internal audit programme was found significantly ineffective or inadequately implemented, resulting in systemic failure to evaluate management system conformity, implementation and effectiveness. Major nonconformities were identified and detailed in the List of Findings. The conclusion is based on interviews and verification of relevant activities and records."
     },
     {
       "id": "9.3",
@@ -68,7 +73,8 @@
         "45001"
       ],
       "outcomeA": "Management reviews have been conducted at planned intervals and addressed required inputs and outputs. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Management review processes have been established and implemented; except for the findings listed in the List of Findings."
+      "outcomeB": "Management review processes have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Management review processes were found significantly ineffective or inadequately implemented, resulting in systemic failure to evaluate management system suitability, adequacy, effectiveness, performance and improvement needs. Major nonconformities were identified and detailed in the List of Findings. The conclusion is based on interviews and verification of relevant activities and records."
     },
     {
       "id": "10.1",
@@ -80,7 +86,8 @@
         "45001"
       ],
       "outcomeA": "Improvement opportunities have been identified and actions have been implemented to enhance management system performance. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Improvement processes have been established and implemented; except for the findings listed in the List of Findings."
+      "outcomeB": "Improvement processes have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "Processes for identifying and implementing improvement opportunities were found significantly ineffective or inadequately established, resulting in systemic deficiencies affecting management system performance and achievement of intended outcomes. Major nonconformities were identified and detailed in the List of Findings. The conclusion is based on interviews and verification of relevant activities and records."
     },
     {
       "id": "10.2",
@@ -92,7 +99,8 @@
         "45001"
       ],
       "outcomeA": "Nonconformities and corrective actions have been effectively managed, including evaluation of causes and effectiveness of actions taken. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Corrective action processes have been established and implemented; except for the findings listed in the List of Findings."
+      "outcomeB": "Corrective action processes have been established and implemented; except for the findings listed in the List of Findings.",
+      "outcomeMajor": "The process for managing nonconformities and corrective actions was found significantly ineffective, resulting in systemic failure to determine root causes, implement effective corrective actions and prevent recurrence of identified nonconformities. Major nonconformities were identified and detailed in the List of Findings. The conclusion is based on interviews and verification of relevant activities and records."
     },
     {
       "id": "10.3",
@@ -104,7 +112,8 @@
         "45001"
       ],
       "outcomeA": "Continual improvement activities have been implemented to enhance management system performance, effectiveness and achievement of intended outcomes. No nonconformities were identified. The conclusion is based on interviews and verification of the following activities and records:",
-      "outcomeB": "Continual improvement processes have been established and implemented; except for the findings listed in the List of Findings. The following records were assessed as the basis for the conclusion."
+      "outcomeB": "Continual improvement processes have been established and implemented; except for the findings listed in the List of Findings. The following records were assessed as the basis for the conclusion.",
+      "outcomeMajor": "Continual improvement processes were found significantly ineffective or inadequately implemented, resulting in systemic deficiencies affecting the suitability, adequacy and effectiveness of the management system and achievement of intended outcomes. Major nonconformities were identified and detailed in the List of Findings. The conclusion is based on interviews and verification of relevant activities and records."
     }
   ]
 }
