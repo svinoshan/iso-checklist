@@ -326,7 +326,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <HeaderBar
-        version={AUDIT_CONFIG.appVersion}
+        version={__APP_VERSION__}
         companyName={report.details.companyName}
         schemes={report.details.schemes}
         summary={summary}
